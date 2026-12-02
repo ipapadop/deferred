@@ -36,12 +36,12 @@ struct visits_tree :
 } // namespace detail
 
 /**
- * @brief Concept for a visitor that can traverse the expression @p Node.
+ * @brief A visitor that can traverse the expression @p Node.
  *
- * <tt>node.visit(v)</tt> calls <tt>v(n, nesting)</tt> for @p Node and for every
+ * @c node.visit(v) calls @c v(n, nesting) for @p Node and for every
  * expression below it, where @c n is a @c const reference to the expression and
  * @c nesting a @c std::size_t. A visitor satisfies the concept when all of those calls
- * are valid, so a visitor that cannot take some node of the tree is rejected by
+ * are valid, so a visitor that can't take some node of the tree is rejected by
  * @c visit() itself rather than part-way through the traversal.
  *
  * @tparam Visitor The visitor type; a reference type is treated as the type referred to.

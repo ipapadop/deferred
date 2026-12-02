@@ -18,7 +18,7 @@
 namespace deferred {
 
 /**
- * @brief Deferred while loop that evaluates @p BodyExpression while
+ * @brief A deferred while loop that evaluates @p BodyExpression while
  * @p ConditionExpression evaluates to @c true.
  *
  * @tparam ConditionExpression Type of the condition expression.
@@ -42,8 +42,8 @@ public:
    * @brief Constructs a while_expression.
    * @tparam Condition Type of the condition expression.
    * @tparam Body Type of the body expression.
-   * @param condition Condition expression.
-   * @param body Body expression.
+   * @param condition The condition expression.
+   * @param body The body expression.
    */
   template<typename Condition, typename Body>
   constexpr explicit while_expression(Condition&& condition, Body&& body) noexcept(
@@ -75,7 +75,7 @@ public:
   /**
    * @brief Evaluates the expression.
    *
-   * A named spelling of <tt>operator()</tt>.
+   * A named spelling of @c operator().
    *
    * @return The result of calling the expression.
    */
@@ -101,9 +101,9 @@ public:
 
   /**
    * @brief Visits the while expression with a visitor.
-   * @tparam Visitor Type of the visitor.
-   * @param v Visitor.
-   * @param nesting Nesting level.
+   * @tparam Visitor The type of the visitor.
+   * @param v The visitor.
+   * @param nesting The nesting level.
    */
   template<typename Visitor>
     requires expression_visitor<Visitor, while_expression>
@@ -117,7 +117,7 @@ public:
 };
 
 /**
- * @brief While loop waiting for its body expression.
+ * @brief A builder for a while loop awaiting its body expression.
  * @tparam ConditionExpression Type of the condition expression.
  */
 template<deferred_expression ConditionExpression>
@@ -129,7 +129,7 @@ public:
   /**
    * @brief Constructs a while_builder.
    * @tparam Condition Type of the condition expression.
-   * @param condition Condition expression awaiting a body expression.
+   * @param condition The condition expression awaiting a body expression.
    */
   template<typename Condition>
     requires(!std::is_same_v<std::remove_cvref_t<Condition>, while_builder>)
@@ -141,7 +141,7 @@ public:
   /**
    * @brief Completes the loop with its body expression.
    * @tparam BodyExpression Type of the body expression.
-   * @param body Body expression.
+   * @param body The body expression.
    * @return A @ref while_expression capturing the condition and body.
    */
   template<typename BodyExpression>
@@ -181,7 +181,7 @@ public:
  * @endcode
  *
  * @tparam ConditionExpression Type of the condition expression.
- * @param condition Condition expression.
+ * @param condition The condition expression.
  * @return A @ref while_builder awaiting the body expression.
  */
 template<condition ConditionExpression>

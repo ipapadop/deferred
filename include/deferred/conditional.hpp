@@ -39,7 +39,7 @@ struct no_else
 { };
 
 /**
- * @brief Deduces the base result type of a conditional expression.
+ * @brief Deduction trait for the base result type of a conditional expression.
  */
 template<typename Else, typename... Branches>
 struct conditional_base_result
@@ -64,7 +64,7 @@ using conditional_base_result_t = typename conditional_base_result<Else, Branche
 } // namespace detail
 
 /**
- * @brief Represents a single branch in a conditional expression.
+ * @brief A single branch in a conditional expression.
  * @tparam Condition Type of the condition expression.
  * @tparam Then Type of the then expression.
  */
@@ -79,7 +79,7 @@ struct conditional_branch
   /**
    * @brief Constructs a branch in place from the arguments of its two expressions.
    *
-   * The arguments arrive as one @ref detail::forwarded_pair , so that a @c std::tuple of
+   * The arguments arrive as one @c detail::forwarded_pair, so that a @c std::tuple of
    * branches can construct this one directly, without a temporary branch to move from.
    *
    * @tparam C Type of the condition argument.
@@ -103,9 +103,9 @@ struct conditional_branch
 
   /**
    * @brief Visits the conditional branch with a visitor.
-   * @tparam Visitor Type of the visitor.
-   * @param v Visitor.
-   * @param nesting Nesting level.
+   * @tparam Visitor The type of the visitor.
+   * @param v The visitor.
+   * @param nesting The nesting level.
    */
   template<typename Visitor>
     requires expression_visitor<Visitor, conditional_branch>
@@ -250,7 +250,7 @@ constexpr auto finalize_conditional(Branches&& branches, E&& else_branch) //
 } // namespace detail
 
 /**
- * @brief Conditional chain waiting for the @c then expression of its last condition.
+ * @brief A conditional chain builder awaiting the @c then expression of its last condition.
  * @tparam Branches Tuple of the branches accumulated so far.
  * @tparam Condition Type of the pending condition expression.
  * @tparam Else Type of the @c else branch carried over, or @ref detail::no_else.
@@ -268,9 +268,9 @@ public:
    * @tparam B Type of the branch tuple.
    * @tparam C Type of the condition expression.
    * @tparam E Type of the else expression.
-   * @param branches Branches accumulated so far.
-   * @param condition Condition expression awaiting a @c then expression.
-   * @param else_branch Else expression carried over, or @ref detail::no_else.
+   * @param branches The branches accumulated so far.
+   * @param condition The condition expression awaiting a @c then expression.
+   * @param else_branch The else expression carried over, or @ref detail::no_else.
    */
   template<typename B, typename C, typename E>
   constexpr explicit conditional_builder(B&& branches, C&& condition, E&& else_branch) noexcept(
@@ -284,7 +284,7 @@ public:
   /**
    * @brief Completes the pending branch with its @c then expression.
    * @tparam T Type of the then expression.
-   * @param then_ Then expression.
+   * @param then_ The then expression.
    * @return A @ref conditional_expression with the completed branch appended.
    */
   template<typename T>
@@ -315,8 +315,8 @@ public:
 };
 
 /**
- * @brief Deferred conditional expression.
- * @tparam Else Type of the @c else branch.
+ * @brief A deferred conditional expression.
+ * @tparam Else The type of the @c else branch.
  * @tparam Branches Types of the @c if and @c else_if branches.
  */
 template<typename Else, deferred_expression... Branches>
@@ -396,9 +396,9 @@ public:
    * @tparam Branch Type of the branch to append.
    * @tparam E Type of the else expression.
    * @tparam I Indices of the branches to carry over.
-   * @param branches Branches accumulated so far.
-   * @param appended Branch to append after them.
-   * @param else_branch Else expression carried over, or @ref detail::no_else.
+   * @param branches The branches accumulated so far.
+   * @param appended The branch to append after them.
+   * @param else_branch The else expression carried over, or @ref detail::no_else.
    */
   template<typename Accumulated, typename Branch, typename E, std::size_t... I>
   constexpr explicit conditional_expression(Accumulated&& branches,
@@ -417,8 +417,8 @@ public:
    * @brief Constructs a finalized conditional expression.
    * @tparam B Type of the tuple of branches.
    * @tparam E Type of the else expression argument.
-   * @param branches Tuple of branches.
-   * @param else_branch Else expression, or the argument it is constructed from.
+   * @param branches The tuple of branches.
+   * @param else_branch The else expression, or the argument it is constructed from.
    */
   template<typename B, typename E>
     requires finalized
@@ -435,7 +435,7 @@ public:
    * branch, so it may be added to a conditional expression that already has one.
    *
    * @tparam C Type of the condition expression.
-   * @param condition Condition expression.
+   * @param condition The condition expression.
    * @return A @ref conditional_builder awaiting the @c then expression.
    */
   template<condition C>
@@ -458,7 +458,7 @@ public:
   /**
    * @brief Finalizes the conditional chain with an @c else branch.
    * @tparam E Type of the else expression.
-   * @param else_branch Else expression.
+   * @param else_branch The else expression.
    * @return A finalized @ref conditional_expression.
    */
   template<typename E>
@@ -480,7 +480,7 @@ public:
 
   /**
    * @brief Evaluates the conditional expression.
-   * @return Result of the conditional expression.
+   * @return The result of the conditional expression.
    */
   constexpr result_type
   operator()() const noexcept(detail::is_nothrow_evaluable_v<conditional_expression const&>)
@@ -498,7 +498,7 @@ public:
   /**
    * @brief Evaluates the expression.
    *
-   * A named spelling of <tt>operator()</tt>.
+   * A named spelling of @c operator().
    *
    * @return The result of calling the expression.
    */
@@ -531,9 +531,9 @@ public:
 
   /**
    * @brief Visits the expression with a visitor.
-   * @tparam Visitor Type of the visitor.
-   * @param v Visitor.
-   * @param nesting Nesting level.
+   * @tparam Visitor The type of the visitor.
+   * @param v The visitor.
+   * @param nesting The nesting level.
    */
   template<typename Visitor>
     requires expression_visitor<Visitor, conditional_expression>
@@ -560,7 +560,7 @@ public:
  * @endcode
  *
  * @tparam Condition Type of the condition expression.
- * @param condition Condition expression.
+ * @param condition The condition expression.
  * @return A @ref conditional_builder awaiting the @c then expression.
  */
 template<condition Condition>

@@ -15,7 +15,7 @@ namespace deferred {
 namespace detail {
 
 /**
- * @brief Builds a deferred invocation from unpacked tuple elements.
+ * @brief Function object that builds a deferred invocation from unpacked tuple elements.
  * @tparam F Type of the callable.
  */
 template<typename F>
@@ -37,8 +37,8 @@ struct invoke_builder
 /**
  * @brief Creates a deferred invocation of @p f with the elements of the tuple @p t.
  *
- * This is the tuple form of @ref invoke(): <tt>apply(f, t)</tt> is equivalent to
- * <tt>invoke(f, std::get<I>(t)...)</tt>, mirroring the relationship between
+ * The tuple form of @ref invoke(): @c apply(f, t) is equivalent to
+ * @c invoke(f, std::get<I>(t)...), mirroring the relationship between
  * @c std::apply and @c std::invoke. Nothing is evaluated; the returned expression
  * is evaluated later like any other @c deferred object.
  *

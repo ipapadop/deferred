@@ -61,6 +61,7 @@ if(PROJECT_IS_TOP_LEVEL AND DEFERRED_BUILD_DOCUMENTATION)
         message(FATAL_ERROR "Doxygen is needed to build the documentation.")
     endif()
 
+    set(doxy_main_page ${CMAKE_CURRENT_SOURCE_DIR}/README.md)
     set(doxyfile_in ${CMAKE_CURRENT_SOURCE_DIR}/doc/Doxyfile.in)
     set(doxyfile ${CMAKE_CURRENT_BINARY_DIR}/doc/Doxyfile)
 

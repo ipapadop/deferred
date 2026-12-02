@@ -19,7 +19,7 @@ namespace detail {
  * @brief Checks whether evaluating a value cannot throw.
  * @tparam T Value, deferred expression or callable type.
  * @tparam Recursive Whether every callable is invoked, not only deferred expressions.
- * @return @c true when evaluation cannot throw.
+ * @return `true` if evaluation cannot throw; `false` otherwise.
  */
 template<typename T, bool Recursive>
 consteval bool evaluation_is_nothrow()
@@ -78,7 +78,7 @@ namespace detail {
 /**
  * @brief Checks whether evaluating a value without decaying it cannot throw.
  * @tparam T Value or deferred expression type.
- * @return @c true when evaluation cannot throw.
+ * @return `true` if evaluation cannot throw; `false` otherwise.
  */
 template<typename T>
 consteval bool reference_evaluation_is_nothrow()
@@ -165,7 +165,7 @@ constexpr auto recursive_evaluate(T&& t) noexcept(detail::evaluation_is_nothrow<
 namespace detail {
 
 /**
- * @brief Type an expression yields when it is evaluated.
+ * @brief The type an expression yields when it is evaluated.
  *
  * A deferred expression may return another deferred expression; @ref evaluate()
  * keeps evaluating until a value is produced, so this is the type a control-flow
@@ -180,7 +180,7 @@ using evaluated_result_t = decltype(evaluate(std::declval<Expression>()));
  * @brief Checks evaluation and conversion to a mapped result type.
  * @tparam Result Target result type.
  * @tparam ExpressionReference Expression reference type.
- * @return @c true when evaluation and result construction cannot throw.
+ * @return `true` if evaluation and result construction cannot throw; `false` otherwise.
  */
 template<typename Result, typename ExpressionReference>
 consteval bool evaluation_result_is_nothrow()
@@ -191,7 +191,7 @@ consteval bool evaluation_result_is_nothrow()
 }
 
 /**
- * @brief Result type stored by a leaf node created from an argument of type @p T.
+ * @brief The result type stored by a leaf node created from an argument of type @p T.
  * @tparam T Node argument type.
  */
 template<typename T>
@@ -215,10 +215,10 @@ consteval bool evaluate_for_node_is_nothrow()
 /**
  * @brief Evaluates the callable @p u to the value a leaf node is constructed from.
  *
- * As @ref recursive_evaluate , except that a result which is an lvalue reference to
+ * As @c recursive_evaluate, except that a result which is an lvalue reference to
  * something that is not callable is returned as that reference rather than as a
- * copy. A node whose type is a view, such as a <tt>variable<std::string_view></tt>
- * built from a <tt>variable<std::string></tt>, then views the string the source
+ * copy. A node whose type is a view, such as a @c variable<std::string_view>
+ * built from a @c variable<std::string>, then views the string the source
  * holds and not a temporary copy of it.
  *
  * @tparam U Type of the callable; it must be callable with no arguments.
@@ -240,18 +240,18 @@ constexpr decltype(auto) evaluate_for_node(U&& u) noexcept(evaluate_for_node_is_
 }
 
 /**
- * @brief Type a leaf node is constructed from when its argument @p U is evaluated.
+ * @brief The type a leaf node is constructed from when its argument @p U is evaluated.
  * @tparam U Node argument type; it must be callable with no arguments.
  */
 template<typename U>
 using node_argument_t = decltype(evaluate_for_node(std::declval<U>()));
 
 /**
- * @brief Whether @p U is callable with no arguments and evaluating it yields a @p T .
+ * @brief Whether @p U is callable with no arguments and evaluating it yields a @p T.
  *
  * A leaf node evaluates such an argument and stores the result; any other argument is
  * stored as it is. Whether @p U is callable is asked first, so the result type of
- * @ref evaluate_for_node is never formed for an argument that is merely a value --
+ * @c evaluate_for_node is never formed for an argument that is merely a value --
  * its return type is deduced, and forming it for an lvalue that cannot be copied is an
  * error, not a failed requirement.
  *

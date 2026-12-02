@@ -30,7 +30,7 @@ template<typename Left, typename Right>
 concept overloads_disjunction = requires(Left left, Right right) { operator||(left, right); }
                                 || requires(Left left, Right right) { left.operator||(right); };
 
-/** @brief Tag selecting a short-circuiting @c && . */
+/** @brief Tag selecting a short-circuiting @c &&. */
 struct conjunction
 {
   /// @brief The left operand decides the result when it converts to this.
@@ -41,7 +41,7 @@ struct conjunction
   static constexpr bool overloaded = overloads_conjunction<Left, Right>;
 };
 
-/** @brief Tag selecting a short-circuiting @c || . */
+/** @brief Tag selecting a short-circuiting @c ||. */
 struct disjunction
 {
   /// @copydoc conjunction::short_circuits_on
@@ -60,7 +60,7 @@ struct disjunction
  * a three-valued boolean, for example -- keeps its operator, which C++ evaluates
  * eagerly, and the result type that operator yields.
  *
- * @tparam Operation @ref conjunction or @ref disjunction.
+ * @tparam Operation @c detail::conjunction or @c detail::disjunction.
  * @tparam T Left expression argument type.
  * @tparam U Right expression argument type.
  */
@@ -73,7 +73,7 @@ concept short_circuits =
 } // namespace detail
 
 /**
- * @brief Deferred short-circuiting @c && or @c || .
+ * @brief A deferred short-circuiting logical AND (@c &&) or OR (@c ||) expression.
  *
  * The right operand is evaluated only when the left one does not already decide the
  * result, matching the built-in operators. This is a node of its own rather than an
@@ -81,7 +81,7 @@ concept short_circuits =
  * subexpression as an argument of one call, which cannot express "evaluate this one
  * only sometimes".
  *
- * @tparam Operation @ref detail::conjunction or @ref detail::disjunction.
+ * @tparam Operation @c detail::conjunction or @c detail::disjunction.
  * @tparam LeftExpression Type of the left operand.
  * @tparam RightExpression Type of the right operand.
  */
@@ -110,11 +110,11 @@ private:
 
 public:
   /**
-   * @brief Constructs a logical_expression.
+   * @brief Constructs a @c logical_expression.
    * @tparam Left Type of the left operand.
    * @tparam Right Type of the right operand.
-   * @param left Left operand.
-   * @param right Right operand.
+   * @param left The left operand.
+   * @param right The right operand.
    */
   template<typename Left, typename Right>
   constexpr explicit logical_expression(Left&& left, Right&& right) noexcept(
@@ -143,7 +143,7 @@ public:
   /**
    * @brief Evaluates the expression.
    *
-   * A named spelling of <tt>operator()</tt>.
+   * A named spelling of @c operator().
    *
    * @return The result of calling the expression.
    */
@@ -170,8 +170,8 @@ public:
   /**
    * @brief Visits the expression with a visitor.
    * @tparam Visitor Type of the visitor.
-   * @param v Visitor.
-   * @param nesting Nesting level.
+   * @param v The visitor.
+   * @param nesting The nesting level.
    */
   template<typename Visitor>
     requires expression_visitor<Visitor, logical_expression>
@@ -187,8 +187,8 @@ public:
 namespace detail {
 
 /**
- * @brief Short-circuiting expression type produced for an operation and its operands.
- * @tparam Operation @ref conjunction or @ref disjunction.
+ * @brief The short-circuiting expression type produced for an operation and its operands.
+ * @tparam Operation @c detail::conjunction or @c detail::disjunction.
  * @tparam Left Left operand argument type.
  * @tparam Right Right operand argument type.
  */
@@ -198,10 +198,10 @@ using logical_expression_t =
 
 /**
  * @brief Checks whether building a short-circuiting expression cannot throw.
- * @tparam Operation @ref conjunction or @ref disjunction.
+ * @tparam Operation @c detail::conjunction or @c detail::disjunction.
  * @tparam Left Left operand argument type.
  * @tparam Right Right operand argument type.
- * @return @c true when storing the operands cannot throw.
+ * @return `true` if storing the operands cannot throw; `false` otherwise.
  */
 template<typename Operation, typename Left, typename Right>
 consteval bool logical_is_nothrow()
