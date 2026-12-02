@@ -29,7 +29,7 @@ namespace detail {
  * is not copied.
  *
  * @tparam Expression Type of the value expression.
- * @param expression Value expression to evaluate.
+ * @param expression The value expression to evaluate.
  * @return The value to assign.
  */
 template<typename Expression>
@@ -64,7 +64,7 @@ concept assignable_with =
     Operation{}(target(), assigned_value(value));
   };
 
-/** @brief Implements deferred assignment. */
+/** @brief Function object that performs assignment. */
 struct assign_to
 {
   /// @brief Assigns @p value to @p target.
@@ -80,7 +80,7 @@ struct assign_to
 } // namespace detail
 
 /**
- * @brief Deferred assignment of @p ValueExpression to @p TargetExpression.
+ * @brief A deferred assignment expression of @p ValueExpression to @p TargetExpression.
  *
  * The value expression is evaluated on every evaluation of the assignment, and its
  * result is assigned to the object the target expression yields. Assignment is by
@@ -119,8 +119,8 @@ public:
    * @brief Constructs an assign_expression.
    * @tparam Target Type of the assignment target expression.
    * @tparam Value Type of the assigned value expression.
-   * @param target Assignment target expression.
-   * @param value Assigned value expression.
+   * @param target The assignment target expression.
+   * @param value The assigned value expression.
    */
   template<typename Target, typename Value>
   constexpr explicit assign_expression(Target&& target, Value&& value) noexcept(
@@ -155,7 +155,7 @@ public:
   /**
    * @brief Evaluates the expression.
    *
-   * A named spelling of <tt>operator()</tt>.
+   * A named spelling of @c operator().
    *
    * @return The result of calling the expression.
    */
@@ -181,9 +181,9 @@ public:
 
   /**
    * @brief Visits the assignment expression with a visitor.
-   * @tparam Visitor Type of the visitor.
-   * @param v Visitor.
-   * @param nesting Nesting level.
+   * @tparam Visitor The type of the visitor.
+   * @param v The visitor.
+   * @param nesting The nesting level.
    */
   template<typename Visitor>
     requires expression_visitor<Visitor, assign_expression>
@@ -204,11 +204,11 @@ inline constexpr bool
   refers_to_state<assign_expression<Operation, TargetExpression, ValueExpression>> = true;
 
 /**
- * @brief Assignment expression type produced for an operation and its operands.
+ * @brief The assignment expression type produced for an operation and its operands.
  * @tparam Operation Type of the assigning operation.
  *
- * Both operands are stored as @ref make_deferred_t gives them: a @ref variable target
- * as a @ref variable_ref , any other target by value.
+ * Both operands are stored as @ref make_deferred_t gives them: a @c variable target
+ * as a @c variable_ref, any other target by value.
  *
  * @tparam Target Assignment target argument type.
  * @tparam Value Assigned value argument type.
@@ -222,7 +222,7 @@ using assign_expression_t =
  * @tparam Operation Type of the assigning operation.
  * @tparam Target Assignment target argument type.
  * @tparam Value Assigned value argument type.
- * @return @c true when storing the operands cannot throw.
+ * @return `true` if storing the operands cannot throw; `false` otherwise.
  */
 template<typename Operation, typename Target, typename Value>
 consteval bool assign_is_nothrow()
@@ -244,10 +244,10 @@ consteval bool assign_is_nothrow()
  *
  * @tparam Target Type of the assignment target expression.
  * @tparam Value Type of the assigned value expression.
- * @param target Assignment target; must be a deferred expression yielding an lvalue, which
+ * @param target The assignment target; must be a deferred expression yielding an lvalue, which
  * @ref lvalue_expression enforces.
- * @param value Expression whose value is assigned.
- * @return An @ref assign_expression assigning to @p target when evaluated.
+ * @param value The expression whose value is assigned.
+ * @return An @ref assign_expression that assigns to @p target when evaluated.
  */
 template<typename Target, typename Value>
   requires detail::assignable_with<detail::assign_to, Target, Value>

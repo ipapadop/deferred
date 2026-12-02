@@ -10,21 +10,21 @@
 namespace deferred {
 
 /**
- * @brief Checks if @p T has a nested type @c subexpression_types.
+ * @brief Checks whether @p T has a nested type @c subexpression_types.
  * @tparam T The type to check against the concept.
  */
 template<typename T>
 concept has_subexpression_types = requires { typename T::subexpression_types; };
 
 /**
- * @brief Concept for types that are deferred expressions.
+ * @brief Specifies that a type is a deferred expression.
  * @tparam T The type to check against the concept.
  */
 template<typename T>
 concept deferred_expression = has_subexpression_types<std::remove_cvref_t<T>>;
 
 /**
- * @brief Checks if @p T is a type in @c deferred namespace.
+ * @brief Checks whether @p T is a deferred expression.
  * @tparam T The type to check.
  */
 template<typename T>
@@ -32,14 +32,14 @@ struct is_deferred : public std::bool_constant<deferred_expression<T>>
 { };
 
 /**
- * @brief Alias for @c is_deferred::type.
+ * @brief The member typedef @c type of @ref is_deferred.
  * @tparam T The type to check.
  */
 template<typename T>
 using is_deferred_t = typename is_deferred<T>::type;
 
 /**
- * @brief Alias for @c is_deferred::value.
+ * @brief The boolean value of @ref is_deferred.
  * @tparam T The type to check.
  */
 template<typename T>
@@ -58,10 +58,10 @@ inline constexpr bool is_reference_to_deferred<std::reference_wrapper<Node>> =
 } // namespace detail
 
 /**
- * @brief Concept for an operand that makes an operator build a @c deferred expression.
+ * @brief An operand that makes an operator build a @c deferred expression.
  *
  * Either a @c deferred expression, or a @c std::reference_wrapper to one:
- * <tt>std::ref(x)</tt> and <tt>std::cref(x)</tt> are how an expression refers to a node
+ * @c std::ref(x) and @c std::cref(x) are how an expression refers to a node
  * rather than taking a copy of it.
  *
  * @tparam T The type to check against the concept.
@@ -71,7 +71,7 @@ concept deferred_operand =
   deferred_expression<T> || detail::is_reference_to_deferred<std::remove_cvref_t<T>>;
 
 /**
- * @brief Checks if any of @p T is a @ref deferred_operand.
+ * @brief Checks whether any type in @p T is a @c deferred_operand.
  * @tparam T The types to check.
  */
 template<typename... T>

@@ -43,7 +43,7 @@ struct no_default
 } // namespace detail
 
 /**
- * @brief Switch default expression.
+ * @brief A switch default expression.
  * @tparam Expression Type of the underlying expression.
  */
 template<deferred_expression Expression>
@@ -57,9 +57,9 @@ private:
 
 public:
   /**
-   * @brief Constructs a default_expression.
+   * @brief Constructs a @c default_expression.
    * @tparam T Type of the arguments.
-   * @param t Arguments to forward to the underlying expression.
+   * @param t The argument to forward to the underlying expression.
    */
   template<typename T>
     requires(!std::is_same_v<std::remove_cvref_t<T>, default_expression>)
@@ -67,6 +67,7 @@ public:
     std::is_nothrow_constructible_v<Expression, T&&>) : m_expression(std::forward<T>(t))
   { }
 
+  /// @brief Evaluates the default expression.
   constexpr decltype(auto) operator()() const noexcept(noexcept(evaluate(m_expression)))
   {
     return evaluate(m_expression);
@@ -81,7 +82,7 @@ public:
   /**
    * @brief Evaluates the expression.
    *
-   * A named spelling of <tt>operator()</tt>.
+   * A named spelling of @c operator().
    *
    * @return The result of calling the expression.
    */
@@ -122,7 +123,7 @@ public:
 };
 
 /**
- * @brief Switch case expression.
+ * @brief A switch case expression.
  * @tparam LabelExpression Type of the label expression.
  * @tparam BodyExpression Type of the body expression.
  */
@@ -138,9 +139,9 @@ private:
 
 public:
   /**
-   * @brief Constructs a case_expression from the arguments of its two expressions.
+   * @brief Constructs a @c case_expression from the arguments of its two expressions.
    *
-   * The arguments arrive as one @ref detail::forwarded_pair , so that a @c std::tuple of
+   * The arguments arrive as one @ref detail::forwarded_pair, so that a @c std::tuple of
    * cases can construct this one in place, without a temporary case to move from.
    *
    * @tparam LabelEx Type of the label argument.
@@ -154,7 +155,7 @@ public:
     m_label(std::forward<LabelEx>(parts.first)), m_body(std::forward<BodyEx>(parts.second))
   { }
 
-  /// @brief Compares @p T with the label expression.
+  /// @brief Compares @p t with the label expression.
   template<typename T>
   [[nodiscard]] constexpr decltype(auto)
   compare(T const& t) const noexcept(noexcept(t == evaluate_ref(m_label)))
@@ -185,7 +186,7 @@ public:
   /**
    * @brief Evaluates the expression.
    *
-   * A named spelling of <tt>operator()</tt>.
+   * A named spelling of @c operator().
    *
    * @return The result of calling the expression.
    */
@@ -213,7 +214,7 @@ public:
    * @brief Visits the case expression with a visitor.
    * @tparam Visitor Type of the visitor.
    * @param v The visitor.
-   * @param nesting Nesting level.
+   * @param nesting The nesting level.
    */
   template<typename Visitor>
     requires expression_visitor<Visitor, case_expression>
@@ -328,7 +329,7 @@ struct is_nothrow_evaluable<
 } // namespace detail
 
 /**
- * @brief Switch chain waiting for the body expression of its last case label.
+ * @brief A switch chain builder awaiting the body expression of its last case label.
  * @tparam ConditionExpression Type of the condition expression.
  * @tparam DefaultExpression Type of the @c default case, or @ref detail::no_default.
  * @tparam Cases Tuple of the cases accumulated so far.
@@ -349,15 +350,15 @@ class switch_case_builder
 
 public:
   /**
-   * @brief Constructs a switch_case_builder.
+   * @brief Constructs a @c switch_case_builder.
    * @tparam Condition Type of the condition expression.
    * @tparam Default Type of the default case.
    * @tparam Cs Type of the case tuple.
    * @tparam Label Type of the label expression.
-   * @param condition Condition expression.
-   * @param df Default case.
-   * @param cases Cases accumulated so far.
-   * @param label Label expression awaiting a body expression.
+   * @param condition The condition expression.
+   * @param df The default case.
+   * @param cases The cases accumulated so far.
+   * @param label The label expression awaiting a body expression.
    */
   template<typename Condition, typename Default, typename Cs, typename Label>
   constexpr explicit switch_case_builder(Condition&& condition,
@@ -391,7 +392,7 @@ public:
   /**
    * @brief Completes the pending case with its body expression.
    * @tparam BodyExpression Type of the body expression.
-   * @param body Body expression.
+   * @param body The body expression.
    * @return A @ref switch_expression with the completed case appended.
    */
   template<typename BodyExpression>
@@ -435,7 +436,7 @@ public:
 };
 
 /**
- * @brief Deferred switch
+ * @brief A deferred switch expression.
  *
  * Cases are checked in the order they were added; the @c default case, when present,
  * is evaluated only if none matches.
@@ -475,12 +476,12 @@ private:
 
 public:
   /**
-   * @brief Constructs a switch_expression.
+   * @brief Constructs a @c switch_expression.
    * @tparam Condition Type of the condition expression.
    * @tparam Default Type of the default case.
-   * @param condition Condition expression.
-   * @param df Default case, or @ref detail::no_default.
-   * @param cases Case expressions.
+   * @param condition The condition expression.
+   * @param df The default case, or @ref detail::no_default.
+   * @param cases The case expressions.
    */
   template<typename Condition, typename Default, typename Cases>
   constexpr explicit switch_expression(Condition&& condition, Default&& df, Cases&& cases) //
@@ -492,7 +493,7 @@ public:
   { }
 
   /**
-   * @brief Constructs a switch_expression by appending a case to the cases of another.
+   * @brief Constructs a @c switch_expression by appending a case to the cases of another.
    *
    * The cases already present are carried over element by element rather than through
    * @c std::tuple_cat, so each is constructed exactly once and the exception guarantee
@@ -503,10 +504,10 @@ public:
    * @tparam Cases Type of the case tuple to extend.
    * @tparam Case Type of the case to append.
    * @tparam I Indices of the cases to carry over.
-   * @param condition Condition expression.
-   * @param df Default case, or @ref detail::no_default.
-   * @param cases Cases accumulated so far.
-   * @param appended Case to append after them.
+   * @param condition The condition expression.
+   * @param df The default case, or @ref detail::no_default.
+   * @param cases The cases accumulated so far.
+   * @param appended The case to append after them.
    */
   template<typename Condition, typename Default, typename Cases, typename Case, std::size_t... I>
   constexpr explicit switch_expression(Condition&& condition,
@@ -552,7 +553,7 @@ public:
    * case, so it may be added to a switch expression that already has one.
    *
    * @tparam LabelEx Type of the label expression.
-   * @param label Label expression to compare the condition against.
+   * @param label The label expression to compare the condition against.
    * @return A @ref switch_case_builder awaiting the body expression.
    */
   template<case_label_for<ConditionExpression> LabelEx>
@@ -588,7 +589,7 @@ public:
   /**
    * @brief Finalizes the switch expression with a @c default case.
    * @tparam DefaultEx Type of the default expression.
-   * @param df Default expression.
+   * @param df The default expression.
    * @return A finalized @ref switch_expression.
    */
   template<typename DefaultEx>
@@ -649,7 +650,7 @@ private:
 public:
   /**
    * @brief Evaluates the switch expression.
-   * @return Result of the switch expression.
+   * @return The result of the switch expression.
    */
   constexpr result_type
   operator()() const noexcept(detail::is_nothrow_evaluable_v<switch_expression const&>)
@@ -666,7 +667,7 @@ public:
   /**
    * @brief Evaluates the expression.
    *
-   * A named spelling of <tt>operator()</tt>.
+   * A named spelling of @c operator().
    *
    * @return The result of calling the expression.
    */
@@ -702,7 +703,7 @@ public:
    * @brief Visits the switch expression with a visitor.
    * @tparam Visitor Type of the visitor.
    * @param v The visitor.
-   * @param nesting Nesting level.
+   * @param nesting The nesting level.
    */
   template<typename Visitor>
     requires expression_visitor<Visitor, switch_expression>
@@ -720,7 +721,7 @@ public:
 };
 
 /**
- * @brief Switch chain waiting for its first @c case or its @c default case.
+ * @brief A switch builder awaiting its first @c case or its @c default case.
  * @tparam ConditionExpression Type of the condition expression.
  */
 template<deferred_expression ConditionExpression>
@@ -746,9 +747,9 @@ class switch_builder
 
 public:
   /**
-   * @brief Constructs a switch_builder.
+   * @brief Constructs a @c switch_builder.
    * @tparam Condition Type of the condition expression.
-   * @param condition Condition expression awaiting a case.
+   * @param condition The condition expression awaiting a case.
    */
   template<typename Condition>
     requires(!std::is_same_v<std::remove_cvref_t<Condition>, switch_builder>)
@@ -760,7 +761,7 @@ public:
   /**
    * @brief Starts the first case of the switch expression.
    * @tparam LabelEx Type of the label expression.
-   * @param label Label expression to compare the condition against.
+   * @param label The label expression to compare the condition against.
    * @return A @ref switch_case_builder awaiting the body expression.
    */
   template<case_label_for<ConditionExpression> LabelEx>
@@ -795,7 +796,7 @@ public:
   /**
    * @brief Finalizes a switch expression that has only a @c default case.
    * @tparam DefaultEx Type of the default expression.
-   * @param df Default expression.
+   * @param df The default expression.
    * @return A finalized @ref switch_expression.
    */
   template<typename DefaultEx>
@@ -833,7 +834,7 @@ public:
  * @endcode
  *
  * @tparam ConditionExpression Type of the condition expression.
- * @param condition Condition expression.
+ * @param condition The condition expression.
  * @return A @ref switch_builder awaiting a case.
  */
 template<typename ConditionExpression>

@@ -16,7 +16,7 @@ namespace deferred {
 
 namespace detail {
 
-/** @brief Implements deferred unary plus. */
+/** @brief Function object that applies unary plus. */
 struct unary_plus
 {
   /// @brief Applies unary plus to @p value.
@@ -44,7 +44,7 @@ using operand_result_t = std::conditional_t<std::is_lvalue_reference_v<Operand>
                                             Result,
                                             std::decay_t<Result>>;
 
-/** @brief Implements deferred prefix increment. */
+/** @brief Function object that applies prefix increment. */
 struct pre_increment
 {
   /// @brief Prefix-increments @p value.
@@ -59,7 +59,7 @@ struct pre_increment
   }
 };
 
-/** @brief Implements deferred postfix increment. */
+/** @brief Function object that applies postfix increment. */
 struct post_increment
 {
   /// @brief Postfix-increments @p value.
@@ -70,7 +70,7 @@ struct post_increment
   }
 };
 
-/** @brief Implements deferred prefix decrement. */
+/** @brief Function object that applies prefix decrement. */
 struct pre_decrement
 {
   /// @brief Prefix-decrements @p value.
@@ -85,7 +85,7 @@ struct pre_decrement
   }
 };
 
-/** @brief Implements deferred postfix decrement. */
+/** @brief Function object that applies postfix decrement. */
 struct post_decrement
 {
   /// @brief Postfix-decrements @p value.
@@ -96,7 +96,7 @@ struct post_decrement
   }
 };
 
-/** @brief Implements deferred dereference. */
+/** @brief Function object that applies dereference. */
 struct dereference
 {
   /// @brief Dereferences @p value.
@@ -111,7 +111,7 @@ struct dereference
   }
 };
 
-/** @brief Implements deferred subscripting. */
+/** @brief Function object that applies subscripting. */
 struct subscript_at
 {
   /// @brief Subscripts @p value with @p index.
@@ -127,7 +127,7 @@ struct subscript_at
   }
 };
 
-/** @brief Implements deferred left shift. */
+/** @brief Function object that applies left shift. */
 struct shift_left
 {
   /// @brief Shifts @p left left by @p right.
@@ -139,7 +139,7 @@ struct shift_left
   }
 };
 
-/** @brief Implements deferred right shift. */
+/** @brief Function object that applies right shift. */
 struct shift_right
 {
   /// @brief Shifts @p left right by @p right.
@@ -151,10 +151,10 @@ struct shift_right
   }
 };
 
-/** @brief Implements deferred += assignment. */
+/** @brief Function object that applies += assignment. */
 struct plus_assign
 {
-  /// @brief Applies <tt>+=</tt> to @p target with @p value.
+  /// @brief Applies @c += to @p target with @p value.
   template<typename T, typename U>
   constexpr auto operator()(T&& target, U&& value) const
     noexcept(noexcept(std::forward<T>(target) += std::forward<U>(value)))
@@ -164,10 +164,10 @@ struct plus_assign
   }
 };
 
-/** @brief Implements deferred -= assignment. */
+/** @brief Function object that applies -= assignment. */
 struct minus_assign
 {
-  /// @brief Applies <tt>-=</tt> to @p target with @p value.
+  /// @brief Applies @c -= to @p target with @p value.
   template<typename T, typename U>
   constexpr auto operator()(T&& target, U&& value) const
     noexcept(noexcept(std::forward<T>(target) -= std::forward<U>(value)))
@@ -177,10 +177,10 @@ struct minus_assign
   }
 };
 
-/** @brief Implements deferred *= assignment. */
+/** @brief Function object that applies *= assignment. */
 struct multiplies_assign
 {
-  /// @brief Applies <tt>*=</tt> to @p target with @p value.
+  /// @brief Applies @c *= to @p target with @p value.
   template<typename T, typename U>
   constexpr auto operator()(T&& target, U&& value) const
     noexcept(noexcept(std::forward<T>(target) *= std::forward<U>(value)))
@@ -190,10 +190,10 @@ struct multiplies_assign
   }
 };
 
-/** @brief Implements deferred /= assignment. */
+/** @brief Function object that applies /= assignment. */
 struct divides_assign
 {
-  /// @brief Applies <tt>/=</tt> to @p target with @p value.
+  /// @brief Applies @c /= to @p target with @p value.
   template<typename T, typename U>
   constexpr auto operator()(T&& target, U&& value) const
     noexcept(noexcept(std::forward<T>(target) /= std::forward<U>(value)))
@@ -203,10 +203,10 @@ struct divides_assign
   }
 };
 
-/** @brief Implements deferred %= assignment. */
+/** @brief Function object that applies %= assignment. */
 struct modulus_assign
 {
-  /// @brief Applies <tt>%=</tt> to @p target with @p value.
+  /// @brief Applies @c %= to @p target with @p value.
   template<typename T, typename U>
   constexpr auto operator()(T&& target, U&& value) const
     noexcept(noexcept(std::forward<T>(target) %= std::forward<U>(value)))
@@ -216,10 +216,10 @@ struct modulus_assign
   }
 };
 
-/** @brief Implements deferred &= assignment. */
+/** @brief Function object that applies &= assignment. */
 struct bit_and_assign
 {
-  /// @brief Applies <tt>&=</tt> to @p target with @p value.
+  /// @brief Applies @c &= to @p target with @p value.
   template<typename T, typename U>
   constexpr auto operator()(T&& target, U&& value) const
     noexcept(noexcept(std::forward<T>(target) &= std::forward<U>(value)))
@@ -229,10 +229,10 @@ struct bit_and_assign
   }
 };
 
-/** @brief Implements deferred |= assignment. */
+/** @brief Function object that applies |= assignment. */
 struct bit_or_assign
 {
-  /// @brief Applies <tt>|=</tt> to @p target with @p value.
+  /// @brief Applies @c |= to @p target with @p value.
   template<typename T, typename U>
   constexpr auto operator()(T&& target, U&& value) const
     noexcept(noexcept(std::forward<T>(target) |= std::forward<U>(value)))
@@ -242,10 +242,10 @@ struct bit_or_assign
   }
 };
 
-/** @brief Implements deferred ^= assignment. */
+/** @brief Function object that applies ^= assignment. */
 struct bit_xor_assign
 {
-  /// @brief Applies <tt>^=</tt> to @p target with @p value.
+  /// @brief Applies @c ^= to @p target with @p value.
   template<typename T, typename U>
   constexpr auto operator()(T&& target, U&& value) const
     noexcept(noexcept(std::forward<T>(target) ^= std::forward<U>(value)))
@@ -255,10 +255,10 @@ struct bit_xor_assign
   }
 };
 
-/** @brief Implements deferred <<= assignment. */
+/** @brief Function object that applies <<= assignment. */
 struct shift_left_assign
 {
-  /// @brief Applies <tt><<=</tt> to @p target with @p value.
+  /// @brief Applies @c <<= to @p target with @p value.
   template<typename T, typename U>
   constexpr auto operator()(T&& target, U&& value) const
     noexcept(noexcept(std::forward<T>(target) <<= std::forward<U>(value)))
@@ -268,10 +268,10 @@ struct shift_left_assign
   }
 };
 
-/** @brief Implements deferred >>= assignment. */
+/** @brief Function object that applies >>= assignment. */
 struct shift_right_assign
 {
-  /// @brief Applies <tt>>>=</tt> to @p target with @p value.
+  /// @brief Applies @c >>= to @p target with @p value.
   template<typename T, typename U>
   constexpr auto operator()(T&& target, U&& value) const
     noexcept(noexcept(std::forward<T>(target) >>= std::forward<U>(value)))
@@ -284,11 +284,11 @@ struct shift_right_assign
 } // namespace detail
 
 /**
- * @brief Deferred binary operator +
+ * @brief Adds two deferred operands.
  * @tparam T Type of the left operand.
  * @tparam U Type of the right operand.
- * @param t Left operand.
- * @param u Right operand.
+ * @param t The left operand.
+ * @param u The right operand.
  * @return A deferred expression representing the operation.
  */
 template<typename T, typename U>
@@ -300,11 +300,11 @@ operator+(T&& t, U&& u) noexcept(detail::invoke_is_nothrow<std::plus<>, T, U>())
 }
 
 /**
- * @brief Deferred binary operator -
+ * @brief Subtracts the right operand from the left operand.
  * @tparam T Type of the left operand.
  * @tparam U Type of the right operand.
- * @param t Left operand.
- * @param u Right operand.
+ * @param t The left operand.
+ * @param u The right operand.
  * @return A deferred expression representing the operation.
  */
 template<typename T, typename U>
@@ -316,9 +316,9 @@ operator-(T&& t, U&& u) noexcept(detail::invoke_is_nothrow<std::minus<>, T, U>()
 }
 
 /**
- * @brief Deferred prefix or unary operator +
+ * @brief Applies unary plus to a deferred operand.
  * @tparam T Type of the operand.
- * @param t Operand.
+ * @param t The operand.
  * @return A deferred expression representing the operation.
  */
 template<deferred_operand T>
@@ -329,9 +329,9 @@ operator+(T&& t) noexcept(detail::invoke_is_nothrow<detail::unary_plus, T>())
 }
 
 /**
- * @brief Deferred prefix or unary operator -
+ * @brief Negates a deferred operand.
  * @tparam T Type of the operand.
- * @param t Operand.
+ * @param t The operand.
  * @return A deferred expression representing the operation.
  */
 template<deferred_operand T>
@@ -342,11 +342,11 @@ operator-(T&& t) noexcept(detail::invoke_is_nothrow<std::negate<>, T>())
 }
 
 /**
- * @brief Deferred binary operator *
+ * @brief Multiplies two deferred operands.
  * @tparam T Type of the left operand.
  * @tparam U Type of the right operand.
- * @param t Left operand.
- * @param u Right operand.
+ * @param t The left operand.
+ * @param u The right operand.
  * @return A deferred expression representing the operation.
  */
 template<typename T, typename U>
@@ -358,11 +358,11 @@ operator*(T&& t, U&& u) noexcept(detail::invoke_is_nothrow<std::multiplies<>, T,
 }
 
 /**
- * @brief Deferred binary operator /
+ * @brief Divides the left operand by the right operand.
  * @tparam T Type of the left operand.
  * @tparam U Type of the right operand.
- * @param t Left operand.
- * @param u Right operand.
+ * @param t The left operand.
+ * @param u The right operand.
  * @return A deferred expression representing the operation.
  */
 template<typename T, typename U>
@@ -374,11 +374,11 @@ operator/(T&& t, U&& u) noexcept(detail::invoke_is_nothrow<std::divides<>, T, U>
 }
 
 /**
- * @brief Deferred binary operator %
+ * @brief Computes the remainder of dividing the left operand by the right operand.
  * @tparam T Type of the left operand.
  * @tparam U Type of the right operand.
- * @param t Left operand.
- * @param u Right operand.
+ * @param t The left operand.
+ * @param u The right operand.
  * @return A deferred expression representing the operation.
  */
 template<typename T, typename U>
@@ -390,9 +390,9 @@ operator%(T&& t, U&& u) noexcept(detail::invoke_is_nothrow<std::modulus<>, T, U>
 }
 
 /**
- * @brief Deferred prefix or unary operator ++
+ * @brief Applies unary plus to a deferred operand.+
  * @tparam T Type of the operand.
- * @param t Operand.
+ * @param t The operand.
  * @return A deferred expression representing the operation.
  */
 template<deferred_operand T>
@@ -403,9 +403,9 @@ operator++(T&& t) noexcept(detail::invoke_is_nothrow<detail::pre_increment, T>()
 }
 
 /**
- * @brief Deferred postfix operator ++
+ * @brief Postfix-increments a deferred operand.
  * @tparam T Type of the operand.
- * @param t Operand.
+ * @param t The operand.
  * @param \<unnamed\> An int for postfix differentiation.
  * @return A deferred expression representing the operation.
  */
@@ -417,9 +417,9 @@ operator++(T&& t, int) noexcept(detail::invoke_is_nothrow<detail::post_increment
 }
 
 /**
- * @brief Deferred prefix or unary operator --
+ * @brief Negates a deferred operand.-
  * @tparam T Type of the operand.
- * @param t Operand.
+ * @param t The operand.
  * @return A deferred expression representing the operation.
  */
 template<deferred_operand T>
@@ -430,9 +430,9 @@ operator--(T&& t) noexcept(detail::invoke_is_nothrow<detail::pre_decrement, T>()
 }
 
 /**
- * @brief Deferred postfix operator --
+ * @brief Postfix-decrements a deferred operand.
  * @tparam T Type of the operand.
- * @param t Operand.
+ * @param t The operand.
  * @param \<unnamed\> An int for postfix differentiation.
  * @return A deferred expression representing the operation.
  */
@@ -444,11 +444,11 @@ operator--(T&& t, int) noexcept(detail::invoke_is_nothrow<detail::post_decrement
 }
 
 /**
- * @brief Deferred binary operator ==
+ * @brief Compares two deferred operands for equality.
  * @tparam T Type of the left operand.
  * @tparam U Type of the right operand.
- * @param t Left operand.
- * @param u Right operand.
+ * @param t The left operand.
+ * @param u The right operand.
  * @return A deferred expression representing the operation.
  */
 template<typename T, typename U>
@@ -460,11 +460,11 @@ operator==(T&& t, U&& u) noexcept(detail::invoke_is_nothrow<std::equal_to<>, T, 
 }
 
 /**
- * @brief Deferred binary operator !=
+ * @brief Compares two deferred operands for inequality.
  * @tparam T Type of the left operand.
  * @tparam U Type of the right operand.
- * @param t Left operand.
- * @param u Right operand.
+ * @param t The left operand.
+ * @param u The right operand.
  * @return A deferred expression representing the operation.
  */
 template<typename T, typename U>
@@ -476,11 +476,11 @@ operator!=(T&& t, U&& u) noexcept(detail::invoke_is_nothrow<std::not_equal_to<>,
 }
 
 /**
- * @brief Deferred binary operator >
+ * @brief Checks whether the left operand is greater than the right operand.
  * @tparam T Type of the left operand.
  * @tparam U Type of the right operand.
- * @param t Left operand.
- * @param u Right operand.
+ * @param t The left operand.
+ * @param u The right operand.
  * @return A deferred expression representing the operation.
  */
 template<typename T, typename U>
@@ -492,11 +492,11 @@ operator>(T&& t, U&& u) noexcept(detail::invoke_is_nothrow<std::greater<>, T, U>
 }
 
 /**
- * @brief Deferred binary operator <
+ * @brief Checks whether the left operand is less than the right operand.
  * @tparam T Type of the left operand.
  * @tparam U Type of the right operand.
- * @param t Left operand.
- * @param u Right operand.
+ * @param t The left operand.
+ * @param u The right operand.
  * @return A deferred expression representing the operation.
  */
 template<typename T, typename U>
@@ -508,11 +508,11 @@ operator<(T&& t, U&& u) noexcept(detail::invoke_is_nothrow<std::less<>, T, U>())
 }
 
 /**
- * @brief Deferred binary operator >=
+ * @brief Checks whether the left operand is greater than the right operand.=
  * @tparam T Type of the left operand.
  * @tparam U Type of the right operand.
- * @param t Left operand.
- * @param u Right operand.
+ * @param t The left operand.
+ * @param u The right operand.
  * @return A deferred expression representing the operation.
  */
 template<typename T, typename U>
@@ -524,11 +524,11 @@ operator>=(T&& t, U&& u) noexcept(detail::invoke_is_nothrow<std::greater_equal<>
 }
 
 /**
- * @brief Deferred binary operator <=
+ * @brief Checks whether the left operand is less than the right operand.=
  * @tparam T Type of the left operand.
  * @tparam U Type of the right operand.
- * @param t Left operand.
- * @param u Right operand.
+ * @param t The left operand.
+ * @param u The right operand.
  * @return A deferred expression representing the operation.
  */
 template<typename T, typename U>
@@ -540,15 +540,15 @@ operator<=(T&& t, U&& u) noexcept(detail::invoke_is_nothrow<std::less_equal<>, T
 }
 
 /**
- * @brief Deferred short-circuiting binary operator &&
+ * @brief Computes the short-circuiting logical conjunction of two deferred operands.
  *
  * @p u is evaluated only when @p t does not already decide the result, as the built-in
  * operator does.
  *
  * @tparam T Type of the left operand.
  * @tparam U Type of the right operand.
- * @param t Left operand.
- * @param u Right operand.
+ * @param t The left operand.
+ * @param u The right operand.
  * @return A deferred expression representing the operation.
  */
 template<typename T, typename U>
@@ -561,15 +561,15 @@ operator&&(T&& t, U&& u) noexcept(detail::logical_is_nothrow<detail::conjunction
 }
 
 /**
- * @brief Deferred elementwise binary operator &&
+ * @brief Computes the elementwise logical conjunction of two deferred operands.
  *
  * The overload for operands that do not convert to @c bool, such as @c std::valarray.
  * Like an overloaded @c && in C++, it evaluates both operands.
  *
  * @tparam T Type of the left operand.
  * @tparam U Type of the right operand.
- * @param t Left operand.
- * @param u Right operand.
+ * @param t The left operand.
+ * @param u The right operand.
  * @return A deferred expression representing the operation.
  */
 template<typename T, typename U>
@@ -581,15 +581,15 @@ operator&&(T&& t, U&& u) noexcept(detail::invoke_is_nothrow<std::logical_and<>, 
 }
 
 /**
- * @brief Deferred short-circuiting binary operator ||
+ * @brief Computes the short-circuiting logical disjunction of two deferred operands.
  *
  * @p u is evaluated only when @p t does not already decide the result, as the built-in
  * operator does.
  *
  * @tparam T Type of the left operand.
  * @tparam U Type of the right operand.
- * @param t Left operand.
- * @param u Right operand.
+ * @param t The left operand.
+ * @param u The right operand.
  * @return A deferred expression representing the operation.
  */
 template<typename T, typename U>
@@ -602,15 +602,15 @@ operator||(T&& t, U&& u) noexcept(detail::logical_is_nothrow<detail::disjunction
 }
 
 /**
- * @brief Deferred elementwise binary operator ||
+ * @brief Computes the elementwise logical disjunction of two deferred operands.
  *
  * The overload for operands that do not convert to @c bool, such as @c std::valarray.
  * Like an overloaded @c || in C++, it evaluates both operands.
  *
  * @tparam T Type of the left operand.
  * @tparam U Type of the right operand.
- * @param t Left operand.
- * @param u Right operand.
+ * @param t The left operand.
+ * @param u The right operand.
  * @return A deferred expression representing the operation.
  */
 template<typename T, typename U>
@@ -622,9 +622,9 @@ operator||(T&& t, U&& u) noexcept(detail::invoke_is_nothrow<std::logical_or<>, T
 }
 
 /**
- * @brief Deferred prefix or unary operator !
+ * @brief Computes the logical negation of a deferred operand.
  * @tparam T Type of the operand.
- * @param t Operand.
+ * @param t The operand.
  * @return A deferred expression representing the operation.
  */
 template<deferred_operand T>
@@ -635,11 +635,11 @@ operator!(T&& t) noexcept(detail::invoke_is_nothrow<std::logical_not<>, T>())
 }
 
 /**
- * @brief Deferred binary operator &
+ * @brief Computes the bitwise conjunction of two deferred operands.
  * @tparam T Type of the left operand.
  * @tparam U Type of the right operand.
- * @param t Left operand.
- * @param u Right operand.
+ * @param t The left operand.
+ * @param u The right operand.
  * @return A deferred expression representing the operation.
  */
 template<typename T, typename U>
@@ -651,11 +651,11 @@ operator&(T&& t, U&& u) noexcept(detail::invoke_is_nothrow<std::bit_and<>, T, U>
 }
 
 /**
- * @brief Deferred binary operator |
+ * @brief Computes the bitwise disjunction of two deferred operands.
  * @tparam T Type of the left operand.
  * @tparam U Type of the right operand.
- * @param t Left operand.
- * @param u Right operand.
+ * @param t The left operand.
+ * @param u The right operand.
  * @return A deferred expression representing the operation.
  */
 template<typename T, typename U>
@@ -667,11 +667,11 @@ operator|(T&& t, U&& u) noexcept(detail::invoke_is_nothrow<std::bit_or<>, T, U>(
 }
 
 /**
- * @brief Deferred binary operator ^
+ * @brief Computes the bitwise exclusive disjunction of two deferred operands.
  * @tparam T Type of the left operand.
  * @tparam U Type of the right operand.
- * @param t Left operand.
- * @param u Right operand.
+ * @param t The left operand.
+ * @param u The right operand.
  * @return A deferred expression representing the operation.
  */
 template<typename T, typename U>
@@ -683,9 +683,9 @@ operator^(T&& t, U&& u) noexcept(detail::invoke_is_nothrow<std::bit_xor<>, T, U>
 }
 
 /**
- * @brief Deferred prefix or unary operator ~
+ * @brief Computes the bitwise negation of a deferred operand.
  * @tparam T Type of the operand.
- * @param t Operand.
+ * @param t The operand.
  * @return A deferred expression representing the operation.
  */
 template<deferred_operand T>
@@ -696,11 +696,11 @@ operator~(T&& t) noexcept(detail::invoke_is_nothrow<std::bit_not<>, T>())
 }
 
 /**
- * @brief Deferred binary operator <<
+ * @brief Checks whether the left operand is less than the right operand.<
  * @tparam T Type of the left operand.
  * @tparam U Type of the right operand.
- * @param t Left operand.
- * @param u Right operand.
+ * @param t The left operand.
+ * @param u The right operand.
  * @return A deferred expression representing the operation.
  */
 template<typename T, typename U>
@@ -712,11 +712,11 @@ operator<<(T&& t, U&& u) noexcept(detail::invoke_is_nothrow<detail::shift_left, 
 }
 
 /**
- * @brief Deferred binary operator >>
+ * @brief Checks whether the left operand is greater than the right operand.>
  * @tparam T Type of the left operand.
  * @tparam U Type of the right operand.
- * @param t Left operand.
- * @param u Right operand.
+ * @param t The left operand.
+ * @param u The right operand.
  * @return A deferred expression representing the operation.
  */
 template<typename T, typename U>
@@ -728,12 +728,12 @@ operator>>(T&& t, U&& u) noexcept(detail::invoke_is_nothrow<detail::shift_right,
 }
 
 /**
- * @brief Deferred compound assignment operator +=
+ * @brief Applies compound assignment += to a deferred target.
  * @tparam T Type of the assignment target.
  * @tparam U Type of the right operand.
- * @param t Assignment target; must be a deferred expression yielding an lvalue.
- * @param u Right operand.
- * @return An @ref assign_expression performing <tt>+=</tt> when evaluated.
+ * @param t The assignment target; must be a deferred expression yielding an lvalue.
+ * @param u The right operand.
+ * @return An @ref assign_expression performing @c += when evaluated.
  */
 template<typename T, typename U>
   requires detail::assignable_with<detail::plus_assign, T, U>
@@ -745,12 +745,12 @@ operator+=(T&& t, U&& u) noexcept(detail::assign_is_nothrow<detail::plus_assign,
 }
 
 /**
- * @brief Deferred compound assignment operator -=
+ * @brief Applies compound assignment -= to a deferred target.
  * @tparam T Type of the assignment target.
  * @tparam U Type of the right operand.
- * @param t Assignment target; must be a deferred expression yielding an lvalue.
- * @param u Right operand.
- * @return An @ref assign_expression performing <tt>-=</tt> when evaluated.
+ * @param t The assignment target; must be a deferred expression yielding an lvalue.
+ * @param u The right operand.
+ * @return An @ref assign_expression performing @c -= when evaluated.
  */
 template<typename T, typename U>
   requires detail::assignable_with<detail::minus_assign, T, U>
@@ -762,12 +762,12 @@ operator-=(T&& t, U&& u) noexcept(detail::assign_is_nothrow<detail::minus_assign
 }
 
 /**
- * @brief Deferred compound assignment operator *=
+ * @brief Applies compound assignment *= to a deferred target.
  * @tparam T Type of the assignment target.
  * @tparam U Type of the right operand.
- * @param t Assignment target; must be a deferred expression yielding an lvalue.
- * @param u Right operand.
- * @return An @ref assign_expression performing <tt>*=</tt> when evaluated.
+ * @param t The assignment target; must be a deferred expression yielding an lvalue.
+ * @param u The right operand.
+ * @return An @ref assign_expression performing @c *= when evaluated.
  */
 template<typename T, typename U>
   requires detail::assignable_with<detail::multiplies_assign, T, U>
@@ -779,12 +779,12 @@ operator*=(T&& t, U&& u) noexcept(detail::assign_is_nothrow<detail::multiplies_a
 }
 
 /**
- * @brief Deferred compound assignment operator /=
+ * @brief Applies compound assignment /= to a deferred target.
  * @tparam T Type of the assignment target.
  * @tparam U Type of the right operand.
- * @param t Assignment target; must be a deferred expression yielding an lvalue.
- * @param u Right operand.
- * @return An @ref assign_expression performing <tt>/=</tt> when evaluated.
+ * @param t The assignment target; must be a deferred expression yielding an lvalue.
+ * @param u The right operand.
+ * @return An @ref assign_expression performing @c /= when evaluated.
  */
 template<typename T, typename U>
   requires detail::assignable_with<detail::divides_assign, T, U>
@@ -796,12 +796,12 @@ operator/=(T&& t, U&& u) noexcept(detail::assign_is_nothrow<detail::divides_assi
 }
 
 /**
- * @brief Deferred compound assignment operator %=
+ * @brief Applies compound assignment %= to a deferred target.
  * @tparam T Type of the assignment target.
  * @tparam U Type of the right operand.
- * @param t Assignment target; must be a deferred expression yielding an lvalue.
- * @param u Right operand.
- * @return An @ref assign_expression performing <tt>%=</tt> when evaluated.
+ * @param t The assignment target; must be a deferred expression yielding an lvalue.
+ * @param u The right operand.
+ * @return An @ref assign_expression performing @c %= when evaluated.
  */
 template<typename T, typename U>
   requires detail::assignable_with<detail::modulus_assign, T, U>
@@ -813,12 +813,12 @@ operator%=(T&& t, U&& u) noexcept(detail::assign_is_nothrow<detail::modulus_assi
 }
 
 /**
- * @brief Deferred compound assignment operator &=
+ * @brief Applies compound assignment &= to a deferred target.
  * @tparam T Type of the assignment target.
  * @tparam U Type of the right operand.
- * @param t Assignment target; must be a deferred expression yielding an lvalue.
- * @param u Right operand.
- * @return An @ref assign_expression performing <tt>&=</tt> when evaluated.
+ * @param t The assignment target; must be a deferred expression yielding an lvalue.
+ * @param u The right operand.
+ * @return An @ref assign_expression performing @c &= when evaluated.
  */
 template<typename T, typename U>
   requires detail::assignable_with<detail::bit_and_assign, T, U>
@@ -830,12 +830,12 @@ operator&=(T&& t, U&& u) noexcept(detail::assign_is_nothrow<detail::bit_and_assi
 }
 
 /**
- * @brief Deferred compound assignment operator |=
+ * @brief Applies compound assignment |= to a deferred target.
  * @tparam T Type of the assignment target.
  * @tparam U Type of the right operand.
- * @param t Assignment target; must be a deferred expression yielding an lvalue.
- * @param u Right operand.
- * @return An @ref assign_expression performing <tt>|=</tt> when evaluated.
+ * @param t The assignment target; must be a deferred expression yielding an lvalue.
+ * @param u The right operand.
+ * @return An @ref assign_expression performing @c |= when evaluated.
  */
 template<typename T, typename U>
   requires detail::assignable_with<detail::bit_or_assign, T, U>
@@ -847,12 +847,12 @@ operator|=(T&& t, U&& u) noexcept(detail::assign_is_nothrow<detail::bit_or_assig
 }
 
 /**
- * @brief Deferred compound assignment operator ^=
+ * @brief Applies compound assignment ^= to a deferred target.
  * @tparam T Type of the assignment target.
  * @tparam U Type of the right operand.
- * @param t Assignment target; must be a deferred expression yielding an lvalue.
- * @param u Right operand.
- * @return An @ref assign_expression performing <tt>^=</tt> when evaluated.
+ * @param t The assignment target; must be a deferred expression yielding an lvalue.
+ * @param u The right operand.
+ * @return An @ref assign_expression performing @c ^= when evaluated.
  */
 template<typename T, typename U>
   requires detail::assignable_with<detail::bit_xor_assign, T, U>
@@ -864,12 +864,12 @@ operator^=(T&& t, U&& u) noexcept(detail::assign_is_nothrow<detail::bit_xor_assi
 }
 
 /**
- * @brief Deferred compound assignment operator <<=
+ * @brief Applies compound assignment <<= to a deferred target.
  * @tparam T Type of the assignment target.
  * @tparam U Type of the right operand.
- * @param t Assignment target; must be a deferred expression yielding an lvalue.
- * @param u Right operand.
- * @return An @ref assign_expression performing <tt><<=</tt> when evaluated.
+ * @param t The assignment target; must be a deferred expression yielding an lvalue.
+ * @param u The right operand.
+ * @return An @ref assign_expression performing @c <<= when evaluated.
  */
 template<typename T, typename U>
   requires detail::assignable_with<detail::shift_left_assign, T, U>
@@ -881,12 +881,12 @@ operator<<=(T&& t, U&& u) noexcept(detail::assign_is_nothrow<detail::shift_left_
 }
 
 /**
- * @brief Deferred compound assignment operator >>=
+ * @brief Applies compound assignment >>= to a deferred target.
  * @tparam T Type of the assignment target.
  * @tparam U Type of the right operand.
- * @param t Assignment target; must be a deferred expression yielding an lvalue.
- * @param u Right operand.
- * @return An @ref assign_expression performing <tt>>>=</tt> when evaluated.
+ * @param t The assignment target; must be a deferred expression yielding an lvalue.
+ * @param u The right operand.
+ * @return An @ref assign_expression performing @c >>= when evaluated.
  */
 template<typename T, typename U>
   requires detail::assignable_with<detail::shift_right_assign, T, U>
@@ -898,9 +898,9 @@ operator>>=(T&& t, U&& u) noexcept(detail::assign_is_nothrow<detail::shift_right
 }
 
 /**
- * @brief Deferred prefix or unary operator *
+ * @brief Dereferences a deferred operand.
  * @tparam T Type of the operand.
- * @param t Operand.
+ * @param t The operand.
  * @return A deferred expression representing the operation.
  */
 template<deferred_operand T>
@@ -911,7 +911,9 @@ operator*(T&& t) noexcept(detail::invoke_is_nothrow<detail::dereference, T>())
 }
 
 /**
- * @brief Deferred subscripting, the named form of @c operator[] .
+ * @brief Subscripts a deferred container expression with an index expression.
+ *
+ * The named form of @c operator[].
  *
  * @c operator[] can only be a non-static member function, so it cannot be supplied for
  * every deferred expression the way the other operators are. This is the free-function
@@ -919,8 +921,8 @@ operator*(T&& t) noexcept(detail::invoke_is_nothrow<detail::dereference, T>())
  *
  * @tparam T Type of the subscripted operand.
  * @tparam U Type of the index.
- * @param t Operand to subscript.
- * @param u Index.
+ * @param t The operand to subscript.
+ * @param u The index.
  * @return A deferred expression representing the subscripting.
  */
 template<deferred_operand T, typename U>

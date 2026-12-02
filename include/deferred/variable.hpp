@@ -20,10 +20,10 @@
 namespace deferred {
 
 /**
- * @brief Stores a variable value.
+ * @brief A mutable variable in an expression tree.
  *
- * The type is usually deduced: <tt>variable v{42};</tt> or <tt>auto v = variable(42);</tt>.
- * A variable with no initial value names its type: <tt>variable<int> v;</tt>.
+ * The type is usually deduced: @c variable v{42}; or @c auto v = variable(42);.
+ * A variable with no initial value names its type: @c variable<int> v;.
  *
  * @tparam T Type of the variable to store.
  */
@@ -50,18 +50,18 @@ public:
   /**
    * @brief Constructs a variable holding a copy of @p t.
    *
-   * The parameter does not take part in deducing @p T , so that a deduced
-   * <tt>variable(x)</tt> always goes through the deduction guide.
+   * The parameter does not take part in deducing @p T, so that a deduced
+   * @c variable(x) always goes through the deduction guide.
    *
-   * @param t Value to store.
+   * @param t The value to store.
    */
   constexpr explicit variable(std::type_identity_t<T> const& t) //
     noexcept(std::is_nothrow_copy_constructible_v<T>) : m_t(t)
   { }
 
   /**
-   * @brief Constructs a variable holding @p t , moved.
-   * @param t Value to store.
+   * @brief Constructs a variable holding @p t, moved.
+   * @param t The value to store.
    */
   constexpr explicit variable(std::type_identity_t<T>&& t) //
     noexcept(std::is_nothrow_move_constructible_v<T>) : m_t(std::move(t))
@@ -71,21 +71,21 @@ public:
    * @brief Constructs a variable from the result of evaluating @p u.
    *
    * Chosen when @p u is callable with no arguments and the result of evaluating it
-   * converts to @p T . It is called, and the result called again until it is not
+   * converts to @p T. It is called, and the result called again until it is not
    * callable; this applies to a @c deferred expression too. An argument that is not
-   * callable, or whose result is not a @p T , is stored by the constructors above.
+   * callable, or whose result is not a @p T, is stored by the constructors above.
    *
    * When evaluating @p u yields an lvalue, @p T is constructed from that lvalue and
    * not from a copy of it. A view type such as @c std::string_view therefore views
    * the value the source holds, which must then outlive this node.
    *
-   * A variable is such an expression, so <tt>variable w{v};</tt> makes a new,
-   * independent variable holding the current value of @c v . The source must be a
+   * A variable is such an expression, so @c variable w{v}; makes a new,
+   * independent variable holding the current value of @c v. The source must be a
    * non-const lvalue: a const or temporary variable selects the deleted copy or move
-   * constructor instead, and <tt>variable w{v()};</tt> is the spelling for those.
+   * constructor instead, and @c variable w{v()}; is the spelling for those.
    *
    * @tparam U Type of the callable.
-   * @param u Callable yielding the value to store.
+   * @param u The callable yielding the value to store.
    */
   template<typename U>
     requires(!std::same_as<std::remove_cvref_t<U>, variable>
@@ -104,14 +104,14 @@ public:
   variable& operator=(variable&&)      = delete;
 
   /**
-   * @brief Assigns a value to the variable, at once.
+   * @brief Assigns a value to the variable immediately.
    *
    * The result is not a @c deferred expression, so an assignment that has already
-   * happened cannot be mistaken for one that happens later: <tt>if_(c).then_(v = 0)</tt>
-   * does not compile. To assign when an expression is evaluated, assign a @c deferred
-   * expression: <tt>v = constant(0)</tt>.
+   * happened can't be mistaken for one that happens later: @c if_(c).then_(v = 0)
+   * doesn't compile. To assign when an expression is evaluated, assign a @c deferred
+   * expression: @c v = constant(0).
    *
-   * @param t Value to store.
+   * @param t The value to store.
    * @return A tag that no expression accepts.
    */
   constexpr detail::immediate_assignment
@@ -143,8 +143,8 @@ public:
    * The expression refers to the variable, so it must not outlive it.
    *
    * @tparam E Type of the assigned expression.
-   * @param e Expression whose value is assigned to the variable.
-   * @return An expression assigning to the variable when evaluated.
+   * @param e The expression whose value is assigned to the variable.
+   * @return An expression that assigns to the variable when evaluated.
    */
   template<deferred_expression E>
   [[nodiscard]] constexpr auto
@@ -159,7 +159,7 @@ public:
     return m_t;
   }
 
-  /// @brief Returns the stored value, as a mutable reference.
+  /// @brief Returns the stored value as a mutable reference.
   [[nodiscard]] constexpr T& operator()() & noexcept
   {
     return m_t;
@@ -174,7 +174,7 @@ public:
   /**
    * @brief Returns the stored value.
    *
-   * A named spelling of <tt>operator()</tt>, for code that reads or writes the value
+   * A named spelling of @c operator(), for code that reads or writes the value
    * of the variable rather than evaluating it as an expression.
    */
   [[nodiscard]] constexpr T const& get() const& noexcept
@@ -183,9 +183,9 @@ public:
   }
 
   /**
-   * @brief Returns the stored value, as a mutable reference.
+   * @brief Returns the stored value as a mutable reference.
    *
-   * Writing through the reference changes the variable, as <tt>operator=</tt> with a
+   * Writing through the reference changes the variable, as @c operator= with a
    * value does.
    */
   [[nodiscard]] constexpr T& get() & noexcept
@@ -211,8 +211,8 @@ public:
   /**
    * @brief Visits the variable with a visitor.
    * @tparam Visitor Type of the visitor.
-   * @param v Visitor.
-   * @param nesting Nesting level.
+   * @param v The visitor.
+   * @param nesting The nesting level.
    */
   template<typename Visitor>
     requires expression_visitor<Visitor, variable>
@@ -228,7 +228,7 @@ public:
  *
  * The stored type is the decayed type of the value, so an array is held as a pointer
  * and a reference is never retained. A callable is evaluated first, as the constructor
- * does. A variable with no initial value names its type: <tt>variable<int> v;</tt>.
+ * does. A variable with no initial value names its type: @c variable<int> v;.
  *
  * @tparam T Type of the value to deduce.
  */

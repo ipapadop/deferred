@@ -18,7 +18,7 @@ template<typename T>
 class variable;
 
 /**
- * @brief Refers to a node that lives outside the expression.
+ * @brief A non-owning reference to an external node.
  *
  * An expression stores its operands by value. Where it must use the caller's own
  * node -- a @ref variable it reads and writes, or any node passed with @c std::ref or
@@ -28,8 +28,8 @@ class variable;
  * Evaluating a @c node_ref evaluates the node, and a visitor is shown the node. A
  * @c node_ref to a @c const node evaluates it as @c const.
  *
- * It is created by the library; there is no need to name it. @ref variable_ref and
- * @ref variable_cref name the two forms a variable takes.
+ * It is created by the library; there is no need to name it. @c variable_ref and
+ * @c variable_cref name the two forms a variable takes.
  *
  * @tparam Node Type of the node referred to, @c const when access is read-only.
  */
@@ -51,12 +51,12 @@ private:
 public:
   /**
    * @brief Constructs a reference to @p node.
-   * @param node Node to refer to.
+   * @param node The node to refer to.
    */
   constexpr explicit node_ref(Node& node) noexcept : m_node(std::addressof(node))
   { }
 
-  /// @brief A temporary node would not outlive the reference.
+  /// @brief A temporary node doesn't outlive the reference.
   node_ref(Node&&) = delete;
 
   node_ref(node_ref const&) = default;
@@ -70,7 +70,7 @@ public:
   }
 
   /**
-   * @brief Returns what <tt>get()</tt> of the node referred to returns.
+   * @brief Returns the result of calling @c get() on the referred node.
    *
    * Present when the node has it, as a @ref variable and a @ref constant do.
    */
@@ -96,8 +96,8 @@ public:
    * the same nodes whichever way an expression stores them.
    *
    * @tparam Visitor Type of the visitor.
-   * @param v Visitor.
-   * @param nesting Nesting level.
+   * @param v The visitor.
+   * @param nesting The nesting level.
    */
   template<typename Visitor>
     requires expression_visitor<Visitor, node_ref>
@@ -109,14 +109,14 @@ public:
 };
 
 /**
- * @brief What an expression stores for a named @ref variable.
+ * @brief A reference to a named @ref variable stored in an expression.
  * @tparam T Type of the value of the variable.
  */
 template<typename T>
 using variable_ref = node_ref<variable<T>>;
 
 /**
- * @brief What an expression stores for a named @ref variable that is @c const.
+ * @brief A reference to a named @ref variable that is @c const stored in an expression.
  * @tparam T Type of the value of the variable.
  */
 template<typename T>
@@ -128,7 +128,7 @@ namespace detail {
  * @brief Whether the state @p Node marks with @c mutable_state is held somewhere else.
  *
  * A node that owns state must not be copied without being asked, but a node that
- * only refers to state -- a @ref node_ref , or an assignment, which changes its
+ * only refers to state -- a @ref node_ref, or an assignment, which changes its
  * target -- can be.
  *
  * @tparam Node Node type.

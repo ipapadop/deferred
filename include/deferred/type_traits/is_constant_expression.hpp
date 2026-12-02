@@ -16,10 +16,10 @@ template<typename T>
 struct is_constant_expression;
 
 /**
- * @brief Concept for expressions whose own stored value can change between evaluations.
+ * @brief An expression whose own stored value can change between evaluations.
  *
  * An expression opts out of @c is_constant_expression by declaring
- * <tt>static constexpr bool mutable_state = true;</tt>. Only the node itself is opted
+ * @c static @c constexpr @c bool @c mutable_state = true;. Only the node itself is opted
  * out; its subexpressions are still examined.
  *
  * @tparam T The type to check against the concept.
@@ -68,7 +68,7 @@ struct is_constant_expression<T, std::void_t<typename T::subexpression_types>> :
 } // namespace detail
 
 /**
- * @brief Checks if @p T is a constant expression.
+ * @brief Checks whether @p T is a constant expression.
  * @tparam T The type to check.
  */
 template<typename T>
@@ -76,23 +76,23 @@ struct is_constant_expression : public detail::is_constant_expression<std::decay
 { };
 
 /**
- * @brief Alias for @c is_constant_expression::type.
+ * @brief The member typedef @c type of @ref is_constant_expression.
  * @tparam T The type to check.
  */
 template<typename T>
 using is_constant_expression_t = typename is_constant_expression<T>::type;
 
 /**
- * @brief Alias for @c is_constant_expression::value.
+ * @brief The boolean value of @ref is_constant_expression.
  * @tparam T The type to check.
  */
 template<typename T>
 inline constexpr bool is_constant_expression_v = is_constant_expression<T>::value;
 
 /**
- * @brief Concept for a @c deferred expression that is a constant expression.
+ * @brief A @c deferred expression that is a constant expression.
  *
- * The concept form of @ref is_constant_expression_v , restricted to @c deferred
+ * The concept form of @c is_constant_expression_v, restricted to @c deferred
  * expressions: the trait is also @c true for an empty type that is not an expression.
  *
  * @tparam T The type to check against the concept.

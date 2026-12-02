@@ -18,9 +18,9 @@
 namespace deferred {
 
 /**
- * @brief Stores a constant value.
+ * @brief A constant value in an expression tree.
  *
- * The type is usually deduced: <tt>constant c{42};</tt> or <tt>auto c = constant(42);</tt>.
+ * The type is usually deduced: @c constant c{42}; or @c auto c = constant(42);.
  *
  * @tparam T Type of the constant.
  */
@@ -42,18 +42,18 @@ public:
   /**
    * @brief Constructs a constant holding a copy of @p t.
    *
-   * The parameter does not take part in deducing @p T , so that a deduced
-   * <tt>constant(x)</tt> always goes through the deduction guide.
+   * The parameter does not take part in deducing @p T, so that a deduced
+   * @c constant(x) always goes through the deduction guide.
    *
-   * @param t Value to store.
+   * @param t The value to store.
    */
   [[nodiscard]] constexpr explicit constant(std::type_identity_t<T> const& t) //
     noexcept(std::is_nothrow_copy_constructible_v<T>) : m_t(t)
   { }
 
   /**
-   * @brief Constructs a constant holding @p t , moved.
-   * @param t Value to store.
+   * @brief Constructs a constant holding @p t, moved.
+   * @param t The value to store.
    */
   [[nodiscard]] constexpr explicit constant(std::type_identity_t<T>&& t) //
     noexcept(std::is_nothrow_move_constructible_v<T>) : m_t(std::move(t))
@@ -63,16 +63,16 @@ public:
    * @brief Constructs a constant from the result of evaluating @p u.
    *
    * Chosen when @p u is callable with no arguments and the result of evaluating it
-   * converts to @p T . It is called, and the result called again until it is not
+   * converts to @p T. It is called, and the result called again until it is not
    * callable; this applies to a @c deferred expression too. An argument that is not
-   * callable, or whose result is not a @p T , is stored by the constructors above.
+   * callable, or whose result is not a @p T, is stored by the constructors above.
    *
    * When evaluating @p u yields an lvalue, @p T is constructed from that lvalue and
    * not from a copy of it. A view type such as @c std::string_view therefore views
    * the value the source holds, which must then outlive this node.
    *
    * @tparam U Type of the callable.
-   * @param u Callable yielding the value to store.
+   * @param u The callable yielding the value to store.
    */
   template<typename U>
     requires(!std::same_as<std::remove_cvref_t<U>, constant>) && detail::evaluates_to<U, T>
@@ -103,7 +103,7 @@ public:
   /**
    * @brief Returns the stored value.
    *
-   * A named spelling of <tt>operator()</tt>, for code that reads the value of the
+   * A named spelling of @c operator(), for code that reads the value of the
    * constant rather than evaluating it as an expression.
    */
   [[nodiscard]] constexpr T const& get() const& noexcept
@@ -129,8 +129,8 @@ public:
   /**
    * @brief Visits the constant with a visitor.
    * @tparam Visitor Type of the visitor.
-   * @param v Visitor.
-   * @param nesting Nesting level.
+   * @param v The visitor.
+   * @param nesting The nesting level.
    */
   template<typename Visitor>
     requires expression_visitor<Visitor, constant>
@@ -146,7 +146,7 @@ public:
  *
  * The stored type is the decayed type of the value, so an array is held as a pointer
  * and a reference is never retained. A callable is evaluated first, as the constructor
- * does, so <tt>constant([] { return 1; })</tt> is a <tt>constant<int></tt>.
+ * does, so @c constant([] { return 1; }) is a @c constant<int>.
  *
  * @tparam T Type of the value to wrap.
  */

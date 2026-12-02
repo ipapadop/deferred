@@ -26,7 +26,7 @@
 namespace deferred {
 
 /**
- * @brief Deferred expression that is composed of an operator @p Operator applied to
+ * @brief A deferred expression composed of an operator @p Operator applied to
  * subexpressions @p Expressions....
  *
  * @tparam Operator Type of the operator.
@@ -48,8 +48,8 @@ public:
    * @brief Constructs an expression.
    * @tparam Op Type of the operator.
    * @tparam Ex Types of the subexpressions.
-   * @param op Operator.
-   * @param ex Subexpressions.
+   * @param op The operator.
+   * @param ex The subexpressions.
    */
   template<typename Op, typename... Ex>
     requires(!std::is_same_v<std::remove_cvref_t<Op>, expression_>)
@@ -87,7 +87,7 @@ public:
   /**
    * @brief Evaluates the expression.
    *
-   * A named spelling of <tt>operator()</tt>.
+   * A named spelling of @c operator().
    *
    * @return The result of calling the expression.
    */
@@ -138,10 +138,10 @@ namespace detail {
 /**
  * @brief Whether evaluating @p Node needs it to be non-const.
  *
- * True for an @ref expression_ whose callable cannot be called as @c const , such as a
- * lambda declared @c mutable : calling it changes state it holds.
+ * True for an @ref expression_ whose callable cannot be called as @c const, such as a
+ * lambda declared @c mutable: calling it changes state it holds.
  *
- * @tparam Node Node type.
+ * @tparam Node The node type.
  */
 template<typename Node>
 inline constexpr bool callable_needs_mutable = false;
@@ -168,15 +168,15 @@ consteval bool any_owns_state(std::type_identity<std::tuple<Children...>>)
 }
 
 /**
- * @brief Whether @p Node , or a node it stores, has state of its own.
+ * @brief Whether @p Node, or a node it stores, has state of its own.
  *
  * A copy of such a node is a second, independent state, so an expression does not take
  * one silently. A node has state of its own when it declares @c mutable_state and
- * does not merely refer to state (@ref refers_to_state), when its callable can only
+ * does not merely refer to state (@c detail::refers_to_state), when its callable can only
  * be called as non-const, or when it stores a node that has.
  *
- * @tparam Node Node type, without reference or cv-qualifier.
- * @return @c true when copying @p Node copies state.
+ * @tparam Node The node type, without reference or cv-qualifier.
+ * @return `true` if copying @p Node copies state; `false` otherwise.
  */
 template<typename Node>
 consteval bool owns_state()
@@ -195,12 +195,12 @@ consteval bool owns_state()
 }
 
 /**
- * @brief Deduce the deferred type for @p T , by the rules of @ref make_deferred_t.
+ * @brief Deduces the deferred type for @p T, by the rules of @ref make_deferred_t.
  *
  * An operand that cannot be stored is rejected here, with a message that names the
  * fix, because every construct stores its operands through this function.
  *
- * @tparam T Type to transform.
+ * @tparam T The type to transform.
  * @return A @c std::type_identity containing the deduced deferred type.
  */
 template<typename T>
@@ -261,19 +261,19 @@ consteval auto deduce_deferred_type()
 } // namespace detail
 
 /**
- * @brief Transforms @p T into a @c deferred type.
+ * @brief The deferred type deduced for @p T.
  *
- * - If @p T is an lvalue reference to a @ref variable , it is transformed to a
- *   @ref variable_ref , or to a @ref variable_cref when the variable is @c const , so
+ * - If @p T is an lvalue reference to a @ref variable, it is transformed to a
+ *   @c variable_ref, or to a @c variable_cref when the variable is @c const, so
  *   the expression refers to the variable.
  * - If @p T is any other @c deferred type, it is transformed to that type without
  *   reference or cv-qualifier, so the expression owns a copy of the operand.
  * - If @p T is a callable type, it is transformed to an @ref expression_.
- * - If @p T is not a callable type, it is transformed to an @ref constant.
+ * - If @p T is not a callable type, it is transformed to a @ref constant.
  *
  * The result is never a reference.
  *
- * @tparam T Type to transform.
+ * @tparam T The type to transform.
  */
 template<typename T>
 using make_deferred_t = typename decltype(detail::deduce_deferred_type<T>())::type;

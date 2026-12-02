@@ -20,7 +20,7 @@
 namespace deferred {
 
 /**
- * @brief Deferred for loop.
+ * @brief A deferred for loop expression.
  *
  * Evaluates @p InitExpression once per evaluation of the loop, then evaluates
  * @p BodyExpression followed by @p StepExpression while @p ConditionExpression
@@ -57,10 +57,10 @@ public:
    * @tparam Condition Type of the condition expression.
    * @tparam Step Type of the step expression.
    * @tparam Body Type of the body expression.
-   * @param init Initialization expression.
-   * @param condition Condition expression.
-   * @param step Step expression.
-   * @param body Body expression.
+   * @param init The initialization expression.
+   * @param condition The condition expression.
+   * @param step The step expression.
+   * @param body The body expression.
    */
   template<typename Init, typename Condition, typename Step, typename Body>
   constexpr explicit for_expression(Init&& init, Condition&& condition, Step&& step, Body&& body) //
@@ -99,7 +99,7 @@ public:
   /**
    * @brief Evaluates the expression.
    *
-   * A named spelling of <tt>operator()</tt>.
+   * A named spelling of @c operator().
    *
    * @return The result of calling the expression.
    */
@@ -125,9 +125,9 @@ public:
 
   /**
    * @brief Visits the for expression with a visitor.
-   * @tparam Visitor Type of the visitor.
-   * @param v Visitor.
-   * @param nesting Nesting level.
+   * @tparam Visitor The type of the visitor.
+   * @param v The visitor.
+   * @param nesting The nesting level.
    */
   template<typename Visitor>
     requires expression_visitor<Visitor, for_expression>
@@ -143,7 +143,7 @@ public:
 };
 
 /**
- * @brief For loop waiting for its body expression.
+ * @brief A builder for a for loop awaiting its body expression.
  *
  * @tparam InitExpression Type of the initialization expression.
  * @tparam ConditionExpression Type of the condition expression.
@@ -173,9 +173,9 @@ public:
    * @tparam Init Type of the initialization expression.
    * @tparam Condition Type of the condition expression.
    * @tparam Step Type of the step expression.
-   * @param init Initialization expression.
-   * @param condition Condition expression.
-   * @param step Step expression awaiting a body expression.
+   * @param init The initialization expression.
+   * @param condition The condition expression.
+   * @param step The step expression awaiting a body expression.
    */
   template<typename Init, typename Condition, typename Step>
   constexpr explicit for_builder(Init&& init, Condition&& condition, Step&& step) noexcept(
@@ -189,8 +189,8 @@ public:
   /**
    * @brief Completes the loop with its body expression.
    * @tparam BodyExpression Type of the body expression.
-   * @param body Body expression.
-   * @return A @ref for_expression capturing the initialization, condition, step and body.
+   * @param body The body expression.
+   * @return A @ref for_expression capturing the initialization, condition, step, and body.
    */
   template<typename BodyExpression>
   [[nodiscard]] constexpr auto do_(BodyExpression&& body) && //
@@ -233,16 +233,16 @@ public:
  * @endcode
  *
  * A clause that assigns must assign a @c deferred expression:
- * <tt>for_(i = constant(0), ...)</tt>. <tt>for_(i = 0, ...)</tt> would assign while the
+ * @c for_(i = constant(0), ...). @c for_(i = 0, ...) would assign while the
  * loop is being built, and does not compile. A clause may be a bare variable, which has
- * no effect: <tt>for_(i, i < n, ++i)</tt> starts from the current value of @c i.
+ * no effect: @c for_(i, i < n, ++i) starts from the current value of @c i.
  *
  * @tparam InitExpression Type of the initialization expression.
  * @tparam ConditionExpression Type of the condition expression.
  * @tparam StepExpression Type of the step expression.
- * @param init Initialization expression.
- * @param condition Condition expression.
- * @param step Step expression.
+ * @param init The initialization expression.
+ * @param condition The condition expression.
+ * @param step The step expression.
  * @return A @ref for_builder awaiting the body expression.
  */
 template<typename InitExpression, condition ConditionExpression, typename StepExpression>

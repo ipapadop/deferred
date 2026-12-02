@@ -14,7 +14,7 @@ namespace deferred {
 namespace detail {
 
 /**
- * @brief Expression type produced by a deferred invocation.
+ * @brief The expression type produced by a deferred invocation.
  * @tparam F Callable argument type.
  * @tparam Args Invocation argument types.
  */
@@ -25,7 +25,7 @@ using invoke_expression_t = expression_<std::decay_t<F>, make_deferred_t<Args>..
  * @brief Checks whether constructing a deferred invocation cannot throw.
  * @tparam F Callable argument type.
  * @tparam Args Invocation argument types.
- * @return @c true when storing the callable and arguments cannot throw.
+ * @return `true` if storing the callable and arguments cannot throw; `false` otherwise.
  */
 template<typename F, typename... Args>
 consteval bool invoke_is_nothrow()
@@ -43,15 +43,15 @@ consteval bool invoke_is_nothrow()
 } // namespace detail
 
 /**
- * @brief Invoke the callable object @p f with the parameters @p args....
+ * @brief Invokes the callable object @p f with parameters @p args....
  *
- * If @p args... are not @c deferred objects, then they will be tranformed to
+ * If @p args... are not @c deferred objects, they are transformed into
  * @ref constant objects.
  *
  * @tparam F Type of the callable object.
  * @tparam Args Types of the parameters.
- * @param f Callable object.
- * @param args Parameters to pass to the callable object.
+ * @param f The callable object.
+ * @param args The parameters to pass to the callable object.
  * @return An expression representing the invocation.
  */
 template<typename F, typename... Args>

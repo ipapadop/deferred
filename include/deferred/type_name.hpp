@@ -23,6 +23,9 @@ namespace deferred {
  *
  * This solution initially appeared in
  * https://stackoverflow.com/questions/18369128/how-can-i-see-the-type-deduced-for-a-template-type-parameter/18369732#18369732
+ *
+ * @tparam T The type whose name to retrieve.
+ * @return The unmangled name of @p T.
  */
 template<typename T>
 [[nodiscard]] std::string type_name()
@@ -75,7 +78,13 @@ template<typename T>
   return r;
 }
 
-/// @copydoc type_name()
+/**
+ * @brief Returns the unmangled type name of @p t as a @c std::string.
+ *
+ * @tparam T The type of the argument.
+ * @param t The expression whose type name to retrieve.
+ * @return The unmangled type name of @p t.
+ */
 template<typename T>
 [[nodiscard]] auto type_name(T&& t)
 {

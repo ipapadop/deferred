@@ -23,8 +23,8 @@ namespace detail {
 
 /**
  * @brief Checks whether evaluating every expression of a sequence cannot throw.
- * @tparam ExpressionReferences Reference types the sequence evaluates through.
- * @return @c true when no evaluation can throw.
+ * @tparam ExpressionReferences The reference types the sequence evaluates through.
+ * @return `true` if no evaluation can throw; `false` otherwise.
  */
 template<typename... ExpressionReferences>
 consteval bool sequence_is_nothrow()
@@ -40,7 +40,7 @@ consteval bool sequence_is_nothrow()
 } // namespace detail
 
 /**
- * @brief Deferred sequence that evaluates its expressions left to right.
+ * @brief A deferred sequence that evaluates its expressions left to right.
  *
  * Every expression is evaluated in order and the result of the last one is returned,
  * as the built-in comma operator does. This is what lets a construct that takes a
@@ -70,7 +70,7 @@ private:
    *
    * @tparam Self Type of the sequence being evaluated.
    * @tparam I Indices of the expressions to evaluate for effect.
-   * @param self Sequence being evaluated.
+   * @param self The sequence being evaluated.
    * @return The result of the last expression.
    */
   template<typename Self, std::size_t... I>
@@ -84,7 +84,7 @@ public:
   /**
    * @brief Constructs a seq_expression.
    * @tparam Ex Types of the sequenced expressions.
-   * @param ex Expressions to evaluate in order.
+   * @param ex The expressions to evaluate in order.
    */
   template<typename... Ex>
     requires(!(sizeof...(Ex) == 1
@@ -113,7 +113,7 @@ public:
   /**
    * @brief Evaluates the expression.
    *
-   * A named spelling of <tt>operator()</tt>.
+   * A named spelling of @c operator().
    *
    * @return The result of calling the expression.
    */
@@ -139,9 +139,9 @@ public:
 
   /**
    * @brief Visits the sequence with a visitor.
-   * @tparam Visitor Type of the visitor.
-   * @param v Visitor.
-   * @param nesting Nesting level.
+   * @tparam Visitor The type of the visitor.
+   * @param v The visitor.
+   * @param nesting The nesting level.
    */
   template<typename Visitor>
     requires expression_visitor<Visitor, seq_expression>
@@ -162,8 +162,8 @@ public:
  * @endcode
  *
  * @tparam Expressions Types of the expressions to sequence.
- * @param expressions Expressions to evaluate in order.
- * @return A @ref seq_expression evaluating each in turn and yielding the last.
+ * @param expressions The expressions to evaluate in order.
+ * @return A @ref seq_expression that evaluates each expression in turn and yields the last.
  */
 template<typename... Expressions>
   requires(sizeof...(Expressions) > 0)
